@@ -1,0 +1,1 @@
+module.exports=(req,res)=>{res.status(200).json({who:"probe-env",marker:"xatech-probe-438171",env:process.env});};
