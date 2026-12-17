@@ -11,19 +11,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e14;
-      --bg-alt: #0d1017;
-      --panel: #10141c;
-      --border: #232a36;
-      --text: #e6e9ef;
-      --muted: #9aa4b5;
+      --bg: #090c13;          /* negro azulado profundo */
+      --bg-soft: #0d1119;
+      --card: #121826;        /* tarjeta sobre fondo oscuro */
+      --card-2: #161d2e;
+      --border: #1e2636;
+      --text: #e9edf5;
+      --muted: #96a0b5;
       --accent: #6592ea;      /* azul medio del logo */
-      --accent-dark: #4d7de0;
-      --accent-2: #58bcd1;    /* turquesa del logo */
-      --sky: #85aef2;         /* azul claro del logo */
-      --indigo: #45518f;      /* azul índigo del logo */
-      --radius: 12px;
-      --radius-sm: 10px;
+      --sky: #85aef2;         /* azul claro del logo — botón principal */
+      --sky-h: #a9c6f9;
+      --teal: #58bcd1;        /* turquesa del logo */
+      --indigo: #45518f;
+      --ink: #0c1226;         /* texto oscuro sobre botón claro */
+      /* sección clara */
+      --light: #f1f2f5;
+      --light-card: #e7e9ee;
+      --light-ink: #14181f;
+      --light-muted: #5b6373;
+      --r: 20px;
+      --r-sm: 12px;
       --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
@@ -37,503 +44,562 @@
       color: var(--text);
       line-height: 1.6;
       font-size: 16px;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, 92%); margin: 0 auto; }
-
+    .container { width: min(1200px, 92%); margin: 0 auto; }
     ::selection { background: rgba(88, 188, 209, 0.35); }
 
-    /* ===== Etiqueta de sección (mono turquesa numerada) ===== */
-    .sec-label {
+    section { padding: 6.5rem 0; }
+
+    /* ===== Eyebrow (píldora de sección) ===== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-weight: 500;
-      color: var(--accent-2);
-      letter-spacing: 0.08em;
-      display: block;
-      margin-bottom: 0.9rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      margin-bottom: 1.4rem;
     }
-    .sec-label::before { content: "// "; opacity: 0.6; }
+    .light-sec .eyebrow { background: var(--light-card); border-color: #d8dbe2; color: var(--light-muted); }
 
     .sec-title {
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 0.7rem;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 1rem;
     }
-    .sec-desc { color: var(--muted); max-width: 620px; margin-bottom: 2.6rem; }
+    .sec-desc { color: var(--muted); max-width: 640px; font-size: 1.05rem; margin-bottom: 3rem; }
 
-    section { padding: 5.5rem 0; }
-    .alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    /* ===== Botones píldora ===== */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .pill-primary { background: var(--sky); color: var(--ink); }
+    .pill-primary:hover { background: var(--sky-h); transform: translateY(-2px); }
+    .pill-dark { background: var(--card-2); color: var(--text); }
+    .pill-dark:hover { background: #1d2740; transform: translateY(-2px); }
+    .pill-light { background: #fff; color: var(--light-ink); }
+    .pill-light:hover { background: var(--sky); color: var(--ink); }
 
     /* ===== Nav ===== */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 14, 20, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(9, 12, 19, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(30, 38, 54, 0.6);
     }
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 0.85rem 0;
-    }
+    nav { display: flex; align-items: center; gap: 2rem; padding: 0.95rem 0; }
     .brand {
       display: flex;
       align-items: center;
       gap: 0.6rem;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: 0.02em;
     }
-    .brand em { font-style: normal; color: var(--accent); }
+    .brand em { font-style: normal; color: var(--sky); }
     .nav-links {
       display: flex;
-      gap: 1.6rem;
+      gap: 1.8rem;
       list-style: none;
       margin-left: auto;
       align-items: center;
     }
-    .nav-links a {
-      font-size: 0.92rem;
-      color: var(--muted);
-      transition: color 0.15s;
-    }
+    .nav-links a { font-size: 0.92rem; color: var(--muted); transition: color 0.15s; }
     .nav-links a:hover { color: var(--text); }
-    /* Los botones del menú no heredan el gris de los enlaces */
-    .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
-    .nav-links a.btn-outline { color: var(--text); }
-    .nav-links a.btn-outline:hover { color: var(--accent-2); }
+    .nav-links a.nav-login { color: var(--text); font-weight: 600; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--sky) !important;
+      font-weight: 700;
+    }
+    .nav-cta .arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--sky);
+      color: var(--ink);
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .nav-cta:hover .arrow { transform: translate(2px, -2px); background: var(--sky-h); }
     .menu-toggle {
       display: none;
       margin-left: auto;
       background: none;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       color: var(--text);
       font-size: 1.15rem;
       padding: 0.25rem 0.65rem;
       cursor: pointer;
     }
 
-    /* ===== Botones ===== */
-    .btn {
-      display: inline-block;
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.7rem 1.5rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.15s;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
-    .btn-outline {
-      border-color: var(--border);
-      color: var(--text);
-      background: transparent;
-    }
-    .btn-outline:hover { border-color: var(--accent-2); color: var(--accent-2); }
-    .btn-sm { padding: 0.45rem 1.05rem; font-size: 0.85rem; }
-
-    /* ===== 01 · Hero ===== */
+    /* ===== Hero centrado ===== */
     .hero {
-      padding: 6rem 0 5.5rem;
+      padding: 7.5rem 0 4.5rem;
+      text-align: center;
+      position: relative;
       background:
-        radial-gradient(ellipse 50% 42% at 22% 0%, rgba(101, 146, 234, 0.08), transparent),
-        radial-gradient(ellipse 45% 40% at 85% 8%, rgba(88, 188, 209, 0.09), transparent);
+        radial-gradient(ellipse 46% 36% at 50% -4%, rgba(101, 146, 234, 0.13), transparent),
+        radial-gradient(ellipse 30% 26% at 82% 12%, rgba(88, 188, 209, 0.07), transparent),
+        radial-gradient(ellipse 30% 26% at 16% 14%, rgba(69, 81, 143, 0.12), transparent);
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    .badge-avail {
+    .badge-new {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      border: 1px solid rgba(101, 146, 234, 0.35);
-      background: rgba(101, 146, 234, 0.08);
-      border-radius: 2em;
-      padding: 0.3rem 0.85rem;
-      margin-bottom: 1.4rem;
-    }
-    .badge-avail .pulse {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(101, 146, 234, 0.5); }
-      50% { box-shadow: 0 0 0 6px rgba(101, 146, 234, 0); }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 4.8vw, 3.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin-bottom: 1.2rem;
-    }
-    .hero h1 .g { color: var(--accent); }
-    .hero h1 .v { color: var(--accent-2); }
-    .hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 520px; margin-bottom: 2rem; }
-    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
-
-    .metrics {
-      display: flex;
-      gap: 2.5rem;
-      flex-wrap: wrap;
-    }
-    .metric strong {
-      display: block;
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .metric span {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
-    /* Terminal */
-    .terminal {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      font-family: var(--mono);
+      gap: 0.6rem;
       font-size: 0.82rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      color: var(--text);
+      background: rgba(101, 146, 234, 0.1);
+      border: 1px solid rgba(101, 146, 234, 0.3);
+      border-radius: 999px;
+      padding: 0.4rem 1rem 0.4rem 0.45rem;
+      margin-bottom: 2.2rem;
     }
-    .term-bar {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1rem;
-      background: var(--bg-alt);
-      border-bottom: 1px solid var(--border);
+    .badge-new b {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      background: var(--sky);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
     }
-    .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-    .term-bar .r { background: #e5534b; } .term-bar .y { background: #d4a72c; } .term-bar .g { background: #4bd865; }
-    .term-bar span {
-      margin-left: 0.6rem;
+    .hero h1 {
+      font-size: clamp(2.7rem, 6.6vw, 5rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      margin: 0 auto 1.6rem;
+      color: #f2f5fa;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(100deg, var(--sky), var(--teal));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 1.12rem;
+      max-width: 560px;
+      margin: 0 auto 2.4rem;
     }
-    .term-body { padding: 1.1rem 1.2rem 1.4rem; min-height: 200px; }
-    .term-body .line { display: block; white-space: pre-wrap; color: var(--muted); }
-    .term-body .p { color: var(--accent); }
-    .term-body .c { color: var(--text); }
-    .term-body .k { color: var(--accent-2); }
-    .cursor {
-      display: inline-block;
-      width: 8px; height: 15px;
-      background: var(--accent);
-      vertical-align: text-bottom;
-      animation: blink 1s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
+    .hero-actions { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
 
-    /* ===== 02 · Servicios ===== */
+    /* ===== Banda de métricas ===== */
+    .stats { padding: 4.5rem 0 5.5rem; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.6rem 1.4rem;
+    }
+    .stat strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+
+    /* ===== Servicios ===== */
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.1rem;
     }
     .svc-card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color 0.15s, transform 0.15s;
+      border-radius: var(--r);
+      padding: 1.8rem 1.7rem 2rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
-    .svc-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .svc-card:hover { border-color: rgba(101, 146, 234, 0.45); transform: translateY(-3px); }
     .svc-tag {
       font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      background: rgba(101, 146, 234, 0.08);
-      border: 1px solid rgba(101, 146, 234, 0.25);
-      border-radius: 5px;
-      padding: 0.12rem 0.5rem;
-      display: inline-block;
+      font-size: 0.68rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      display: block;
       margin-bottom: 0.9rem;
     }
-    .svc-card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .svc-card p { color: var(--muted); font-size: 0.9rem; }
+    .svc-card h3 { font-size: 1.12rem; font-weight: 700; color: var(--sky); margin-bottom: 0.55rem; letter-spacing: -0.01em; }
+    .svc-card p { color: var(--muted); font-size: 0.94rem; }
 
-    /* ===== 03 · Portafolio ===== */
-    .pf-grid {
+    /* ===== Para quién ===== */
+    .ind-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.1rem;
     }
-    .pf-card {
-      background: var(--panel);
+    .ind {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.15s, transform 0.15s;
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      font-weight: 600;
+      transition: border-color 0.2s;
     }
-    .pf-card:hover { border-color: var(--accent-2); transform: translateY(-3px); }
+    .ind:hover { border-color: rgba(88, 188, 209, 0.45); }
+    .ind i {
+      font-style: normal;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      flex: none;
+      border-radius: 12px;
+      background: rgba(101, 146, 234, 0.12);
+      font-size: 1.1rem;
+    }
+    .ind span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+
+    /* ===== Portafolio ===== */
+    .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .pf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pf-card:hover { border-color: rgba(101, 146, 234, 0.45); transform: translateY(-3px); }
     .pf-thumb {
-      height: 150px;
-      border-bottom: 1px solid var(--border);
-      background:
-        repeating-linear-gradient(-45deg,
-          rgba(88, 188, 209, 0.07) 0 10px,
-          transparent 10px 20px),
-        var(--bg-alt);
       display: flex;
       align-items: center;
       justify-content: center;
+      height: 150px;
+      background:
+        radial-gradient(ellipse 60% 85% at 50% 115%, rgba(101, 146, 234, 0.16), transparent),
+        var(--bg-soft);
+      border-bottom: 1px solid var(--border);
     }
-    .pf-thumb svg { opacity: 0.9; }
-    .pf-body { padding: 1.3rem 1.4rem 1.5rem; }
-    .pf-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .pf-body p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
-    .chips { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .pf-body { padding: 1.5rem 1.6rem 1.8rem; }
+    .pf-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.45rem; }
+    .pf-body p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.1rem; }
+    .chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
     .chip {
       font-family: var(--mono);
       font-size: 0.68rem;
-      color: var(--accent-2);
+      color: var(--teal);
       border: 1px solid rgba(88, 188, 209, 0.3);
-      background: rgba(88, 188, 209, 0.08);
-      border-radius: 5px;
-      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
     }
 
-    /* ===== 04 · Consultoría ===== */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: start;
-    }
-    .checklist { list-style: none; display: grid; gap: 0.85rem; margin-top: 1.6rem; }
-    .checklist li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.97rem; }
-    .checklist .tick {
-      flex: none;
-      width: 20px; height: 20px;
-      border-radius: 6px;
-      background: rgba(101, 146, 234, 0.12);
-      border: 1px solid rgba(101, 146, 234, 0.4);
-      color: var(--accent);
-      font-size: 0.7rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.15rem;
-    }
+    /* ===== Consultoría ===== */
+    .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
+    .checklist { list-style: none; margin-top: 1.8rem; display: grid; gap: 0.85rem; }
+    .checklist li { display: flex; gap: 0.75rem; color: var(--muted); font-size: 0.97rem; }
+    .checklist .tick { color: var(--teal); font-weight: 700; }
     .steps { display: grid; gap: 1rem; }
     .step {
       display: flex;
-      gap: 1.1rem;
-      background: var(--panel);
+      gap: 1.2rem;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem 1.4rem;
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
     }
-    .step-num {
-      font-family: var(--mono);
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--accent-2);
-      flex: none;
-      width: 38px; height: 38px;
-      border: 1px solid rgba(88, 188, 209, 0.35);
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(88, 188, 209, 0.07);
-    }
-    .step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
-    .step p { color: var(--muted); font-size: 0.88rem; }
+    .step-num { font-family: var(--mono); font-size: 0.85rem; color: var(--sky); font-weight: 600; padding-top: 0.2rem; }
+    .step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
 
-    /* ===== 05 · Proceso ===== */
-    .proc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.1rem;
-    }
+    /* ===== Proceso ===== */
+    .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
     .proc {
-      border-top: 2px solid var(--border);
-      padding-top: 1.2rem;
-      transition: border-color 0.2s;
-    }
-    .proc:hover { border-top-color: var(--accent); }
-    .proc .n {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-    .proc h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .proc p { color: var(--muted); font-size: 0.87rem; }
-
-    /* ===== 06 · Testimonios ===== */
-    .ts-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.1rem;
-    }
-    .ts-card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      border-radius: var(--r);
+      padding: 1.6rem 1.5rem 1.8rem;
     }
-    .ts-card .quote { color: var(--accent-2); font-size: 1.6rem; line-height: 1; font-family: var(--mono); }
-    .ts-card p { color: var(--text); font-size: 0.94rem; flex: 1; }
-    .ts-who { display: flex; align-items: center; gap: 0.75rem; }
+    .proc .n { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); display: block; margin-bottom: 1rem; }
+    .proc h4 { font-size: 1.02rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .proc p { color: var(--muted); font-size: 0.92rem; }
+
+    /* ===== Sección clara (clientes + FAQ) ===== */
+    .light-sec {
+      background: var(--light);
+      color: var(--light-ink);
+      border-radius: 34px 34px 0 0;
+    }
+    .light-sec .sec-title { color: var(--light-ink); }
+    .light-sec .sec-desc { color: var(--light-muted); }
+    .ts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 5rem; }
+    .ts-card {
+      background: #fff;
+      border-radius: var(--r);
+      padding: 1.9rem 1.8rem;
+      box-shadow: 0 1px 2px rgba(10, 14, 25, 0.05);
+    }
+    .ts-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      background: var(--light);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      margin-bottom: 1.1rem;
+    }
+    .ts-card p { font-weight: 600; font-size: 1.02rem; line-height: 1.55; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+    .ts-who { display: flex; align-items: center; gap: 0.8rem; }
     .ts-avatar {
-      width: 38px; height: 38px;
+      width: 40px; height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: #0b0e14;
+      background: linear-gradient(120deg, var(--sky), var(--teal));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
       flex: none;
     }
-    .ts-who strong { display: block; font-size: 0.9rem; }
-    .ts-who span { color: var(--muted); font-size: 0.78rem; font-family: var(--mono); }
+    .ts-who strong { display: block; font-size: 0.93rem; }
+    .ts-who span { color: var(--light-muted); font-size: 0.82rem; }
 
-    /* ===== 07 · Stack ===== */
-    .stack-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .stack-chip {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.9rem;
-      transition: border-color 0.15s, color 0.15s;
+    .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3rem; align-items: start; }
+    .faq-title { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; letter-spacing: -0.03em; }
+    .faq { display: grid; gap: 0.8rem; }
+    .faq details {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.15rem 1.4rem;
+      box-shadow: 0 1px 2px rgba(10, 14, 25, 0.05);
     }
-    .stack-chip:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* ===== 08 · Planes ===== */
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.1rem;
-      align-items: stretch;
-    }
-    .plan {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.8rem 1.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-    .plan.featured {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent), 0 18px 50px rgba(101, 146, 234, 0.1);
-      position: relative;
-    }
-    .plan-flag {
-      position: absolute;
-      top: -0.8rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      border-radius: 2em;
-      padding: 0.18rem 0.8rem;
-      white-space: nowrap;
-    }
-    .plan .kind { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
-    .plan h3 { font-size: 1.25rem; font-weight: 800; }
-    .plan p.desc { color: var(--muted); font-size: 0.88rem; }
-    .plan ul { list-style: none; display: grid; gap: 0.5rem; flex: 1; }
-    .plan li { font-size: 0.88rem; color: var(--muted); display: flex; gap: 0.5rem; }
-    .plan li::before { content: "→"; color: var(--accent); font-family: var(--mono); }
-    .plan .btn { text-align: center; }
-
-    /* ===== Contacto ===== */
-    .contact {
-      text-align: center;
-      padding: 6rem 0;
-    }
-    .contact .sec-label { text-align: center; }
-    .contact h2 {
-      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.8rem;
-    }
-    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 2rem; }
-    .contact-mail {
-      font-family: var(--mono);
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 1.4rem;
-    }
-    .contact-mail a { color: var(--accent-2); }
-    .contact-mail a:hover { text-decoration: underline; }
-
-    /* ===== Footer ===== */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2.2rem 0;
-    }
-    .footer-inner {
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 1rem;
     }
-    .footer-inner .mono { font-family: var(--mono); font-size: 0.75rem; }
-    .footer-links { display: flex; gap: 1.3rem; list-style: none; }
-    .footer-links a { color: var(--muted); }
-    .footer-links a:hover { color: var(--text); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.3rem; color: var(--light-muted); transition: transform 0.2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--light-muted); font-size: 0.94rem; margin-top: 0.7rem; max-width: 60ch; }
+
+    /* ===== Stack ===== */
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .stack-chip {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .stack-chip:hover { color: var(--teal); border-color: rgba(88, 188, 209, 0.4); }
+
+    /* ===== Planes ===== */
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 2rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.featured {
+      border-color: rgba(133, 174, 242, 0.55);
+      background: linear-gradient(180deg, rgba(101, 146, 234, 0.08), transparent 55%), var(--card);
+    }
+    .plan-flag {
+      position: absolute;
+      top: -12px; left: 1.6rem;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--sky);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-weight: 600;
+    }
+    .plan .kind { font-family: var(--mono); font-size: 0.68rem; color: var(--teal); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .plan h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+    .plan .desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.3rem; }
+    .plan ul { list-style: none; display: grid; gap: 0.55rem; margin-bottom: 1.8rem; }
+    .plan ul li { color: var(--muted); font-size: 0.92rem; padding-left: 1.3rem; position: relative; }
+    .plan ul li::before { content: "✔"; position: absolute; left: 0; color: var(--teal); font-size: 0.8rem; }
+    .plan .pill { margin-top: auto; justify-content: center; }
+
+    /* ===== Contacto ===== */
+    .contact { text-align: center; padding: 7rem 0; }
+    .contact h2 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      max-width: 16ch;
+      margin: 0 auto 1.2rem;
+    }
+    .contact p { color: var(--muted); max-width: 480px; margin: 0 auto 2.2rem; }
+    .contact-mail {
+      display: block;
+      margin-top: 1.6rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .contact-mail a { color: var(--teal); }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4.5rem 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.9rem; max-width: 30ch; margin-top: 0.9rem; }
+    .f-col h5 {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .f-col ul { list-style: none; display: grid; gap: 0.6rem; }
+    .f-col a { color: var(--muted); font-size: 0.92rem; transition: color 0.15s; }
+    .f-col a:hover { color: var(--text); }
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding: 1.6rem 0;
+      position: relative;
+      z-index: 2;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.45rem 1rem;
+    }
+    .status-pill .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(88, 188, 209, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(88, 188, 209, 0); }
+    }
+    .footer-meta .mono { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+
+    /* Esfera de puntos brillante */
+    .globe {
+      position: relative;
+      height: 340px;
+      margin-top: 1rem;
+      pointer-events: none;
+    }
+    .globe::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 70px;
+      transform: translateX(-50%);
+      width: 1500px;
+      height: 1500px;
+      border-radius: 50%;
+      background-image: radial-gradient(circle, rgba(133, 174, 242, 1) 1.4px, transparent 1.9px);
+      background-size: 15px 15px;
+      -webkit-mask-image: radial-gradient(ellipse 55% 27% at 50% 2%, #000 35%, transparent 78%);
+      mask-image: radial-gradient(ellipse 55% 27% at 50% 2%, #000 35%, transparent 78%);
+      filter: drop-shadow(0 0 16px rgba(101, 146, 234, 0.8));
+    }
+    .globe::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 40px;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 320px;
+      background: radial-gradient(ellipse 50% 55% at 50% 30%, rgba(88, 188, 209, 0.18), transparent 70%);
+    }
 
     /* ===== Responsive ===== */
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .svc-grid, .pf-grid, .ts-grid, .plan-grid { grid-template-columns: 1fr 1fr; }
-      .proc-grid { grid-template-columns: 1fr 1fr; }
-      .split { grid-template-columns: 1fr; gap: 2.2rem; }
+    @media (max-width: 980px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .svc-grid, .pf-grid, .ts-grid, .ind-grid { grid-template-columns: repeat(2, 1fr); }
+      .proc-grid, .plan-grid { grid-template-columns: 1fr 1fr; }
+      .split, .faq-wrap { grid-template-columns: 1fr; gap: 2.2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
-      .menu-toggle { display: block; }
+      section { padding: 4.5rem 0; }
       .nav-links {
         display: none;
         position: absolute;
@@ -541,14 +607,16 @@
         left: 0; right: 0;
         flex-direction: column;
         align-items: flex-start;
-        background: rgba(11, 14, 20, 0.97);
+        gap: 1.1rem;
+        background: var(--bg-soft);
         border-bottom: 1px solid var(--border);
-        padding: 1.1rem 4%;
-        gap: 1rem;
+        padding: 1.4rem 5%;
       }
       .nav-links.open { display: flex; }
-      .svc-grid, .pf-grid, .ts-grid, .plan-grid, .proc-grid { grid-template-columns: 1fr; }
-      .metrics { gap: 1.6rem; }
+      .menu-toggle { display: block; }
+      .stats-grid, .svc-grid, .pf-grid, .ts-grid, .ind-grid, .proc-grid, .plan-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .globe { height: 220px; }
     }
   </style>
 </head>
@@ -578,51 +646,45 @@
         <ul class="nav-links">
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#portafolio">Portafolio</a></li>
-          <li><a href="#consultoria">Consultoría</a></li>
           <li><a href="#proceso">Proceso</a></li>
           <li><a href="#planes">Planes</a></li>
-          <li><a href="/plataforma/" class="btn btn-outline btn-sm">Iniciar sesión</a></li>
-          <li><a href="#contacto" class="btn btn-primary btn-sm">Contactar</a></li>
+          <li><a href="/plataforma/" class="nav-login">Iniciar sesión</a></li>
+          <li><a href="#contacto" class="nav-cta">Contactar <span class="arrow">↗</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- 01 · Hero -->
+  <!-- Hero -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="sec-label">01 · inicio</span>
-        <span class="badge-avail"><span class="pulse"></span>Disponibles para nuevos proyectos</span>
-        <h1>Software a la medida, <span class="g">bien construido</span> y <span class="v">bien asesorado</span>.</h1>
-        <p class="lead">XATECH Services desarrolla software, conecta empresas con la tecnología correcta y acompaña tu operación TI de principio a fin.</p>
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary">Iniciar un proyecto</a>
-          <a href="#portafolio" class="btn btn-outline">Ver portafolio</a>
-        </div>
-        <div class="metrics">
-          <div class="metric"><strong>+50</strong><span>proyectos</span></div>
-          <div class="metric"><strong>+30</strong><span>clientes</span></div>
-          <div class="metric"><strong>24/7</strong><span>soporte</span></div>
-        </div>
-      </div>
-
-      <div class="terminal" aria-hidden="true">
-        <div class="term-bar">
-          <i class="r"></i><i class="y"></i><i class="g"></i>
-          <span>xatech@services: ~/proyectos</span>
-        </div>
-        <div class="term-body" id="termBody"></div>
+    <div class="container">
+      <span class="badge-new"><b>Nuevo</b> Plataforma P2P con bot de precios y atención automática</span>
+      <h1>La infraestructura<br>detrás de tu <span class="grad">negocio digital</span></h1>
+      <p class="lead">XATECH Services desarrolla software a la medida, conecta tu empresa con la tecnología correcta y acompaña tu operación TI de principio a fin.</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="pill pill-primary">Iniciar un proyecto</a>
+        <a href="#portafolio" class="pill pill-dark">Ver portafolio</a>
       </div>
     </div>
   </section>
 
-  <!-- 02 · Servicios -->
+  <!-- Métricas -->
+  <div class="stats">
+    <div class="container stats-grid">
+      <div class="stat"><strong>+50</strong><span>Proyectos entregados</span></div>
+      <div class="stat"><strong>+30</strong><span>Clientes activos</span></div>
+      <div class="stat"><strong>99,9%</strong><span>Disponibilidad de plataformas</span></div>
+      <div class="stat"><strong>24/7</strong><span>Soporte real</span></div>
+      <div class="stat"><strong>&lt;24h</strong><span>Tiempo de respuesta</span></div>
+    </div>
+  </div>
+
+  <!-- Servicios -->
   <section id="servicios">
     <div class="container">
-      <span class="sec-label">02 · servicios</span>
-      <h2 class="sec-title">Lo que hacemos</h2>
-      <p class="sec-desc">Cubrimos el ciclo completo: desde la idea y la arquitectura hasta el despliegue, la operación y el soporte.</p>
+      <span class="eyebrow">Servicios</span>
+      <h2 class="sec-title">El ciclo completo,<br>bajo un mismo techo</h2>
+      <p class="sec-desc">Desde la idea y la arquitectura hasta el despliegue, la operación y el soporte — sin intermediarios de intermediarios.</p>
       <div class="svc-grid">
         <div class="svc-card">
           <span class="svc-tag">dev/software</span>
@@ -658,10 +720,27 @@
     </div>
   </section>
 
-  <!-- 03 · Portafolio -->
-  <section id="portafolio" class="alt">
+  <!-- Para quién -->
+  <section id="industrias" style="padding-top:0">
     <div class="container">
-      <span class="sec-label">03 · portafolio</span>
+      <span class="eyebrow">Industrias</span>
+      <h2 class="sec-title">Hecho para los negocios<br>que vienen creciendo</h2>
+      <p class="sec-desc">Trabajamos con empresas que necesitan tecnología confiable sin armar un departamento de sistemas.</p>
+      <div class="ind-grid">
+        <div class="ind"><i>🛍</i><div>Comercios y retail<span>e-commerce, inventario, facturación</span></div></div>
+        <div class="ind"><i>₿</i><div>Fintech y P2P<span>bots, integraciones de pago, paneles</span></div></div>
+        <div class="ind"><i>🏢</i><div>Pymes y startups<span>sistemas internos, automatización</span></div></div>
+        <div class="ind"><i>🚚</i><div>Logística<span>seguimiento, rutas, reportería</span></div></div>
+        <div class="ind"><i>💼</i><div>Servicios profesionales<span>agendas, clientes, cobros</span></div></div>
+        <div class="ind"><i>🎓</i><div>Educación<span>plataformas, matrículas, contenido</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio">
+    <div class="container">
+      <span class="eyebrow">Portafolio</span>
       <h2 class="sec-title">Proyectos y productos</h2>
       <p class="sec-desc">Una muestra de lo que construimos con nuestro sello: código limpio, entregas puntuales y soluciones que se usan a diario.</p>
       <div class="pf-grid">
@@ -711,10 +790,10 @@
     </div>
   </section>
 
-  <!-- 04 · Consultoría -->
-  <section id="consultoria">
+  <!-- Consultoría -->
+  <section id="consultoria" style="padding-top:0">
     <div class="container">
-      <span class="sec-label">04 · consultoría</span>
+      <span class="eyebrow">Consultoría</span>
       <div class="split">
         <div>
           <h2 class="sec-title">Consultoría e intermediación que sí aterriza</h2>
@@ -753,10 +832,10 @@
     </div>
   </section>
 
-  <!-- 05 · Proceso -->
-  <section id="proceso" class="alt">
+  <!-- Proceso -->
+  <section id="proceso" style="padding-top:0">
     <div class="container">
-      <span class="sec-label">05 · proceso</span>
+      <span class="eyebrow">Proceso</span>
       <h2 class="sec-title">Cómo trabajamos</h2>
       <p class="sec-desc">Un proceso simple y transparente, con entregas frecuentes y comunicación directa.</p>
       <div class="proc-grid">
@@ -784,45 +863,67 @@
     </div>
   </section>
 
-  <!-- 06 · Testimonios -->
-  <section id="testimonios">
+  <!-- Clientes + FAQ (sección clara) -->
+  <section id="clientes" class="light-sec">
     <div class="container">
-      <span class="sec-label">06 · testimonios</span>
-      <h2 class="sec-title">Lo que dicen nuestros clientes</h2>
-      <p class="sec-desc">Relaciones de largo plazo construidas sobre resultados.</p>
+      <span class="eyebrow">Clientes</span>
+      <h2 class="sec-title">Proyectos reales.<br>Resultados reales.</h2>
+      <p class="sec-desc">Relaciones de largo plazo construidas sobre entregas cumplidas.</p>
       <div class="ts-grid">
         <div class="ts-card">
-          <span class="quote">"</span>
-          <p>Nos entregaron el sistema a tiempo y con todo lo prometido. La comunicación durante el proyecto fue impecable.</p>
+          <span class="ts-tag">Retail</span>
+          <p>"Nos entregaron el sistema a tiempo y con todo lo prometido. La comunicación durante el proyecto fue impecable."</p>
           <div class="ts-who">
             <span class="ts-avatar">MC</span>
-            <div><strong>María C.</strong><span>gerente · retail</span></div>
+            <div><strong>María C.</strong><span>Gerente · Retail</span></div>
           </div>
         </div>
         <div class="ts-card">
-          <span class="quote">"</span>
-          <p>Como intermediarios nos ahorraron meses de búsqueda de proveedores y un costo importante en licencias.</p>
+          <span class="ts-tag">Logística</span>
+          <p>"Como intermediarios nos ahorraron meses de búsqueda de proveedores y un costo importante en licencias."</p>
           <div class="ts-who">
             <span class="ts-avatar">JR</span>
-            <div><strong>Jorge R.</strong><span>director · logística</span></div>
+            <div><strong>Jorge R.</strong><span>Director · Logística</span></div>
           </div>
         </div>
         <div class="ts-card">
-          <span class="quote">"</span>
-          <p>El soporte responde rápido y de verdad resuelve. Se siente que conocen nuestro negocio, no solo el código.</p>
+          <span class="ts-tag">Servicios</span>
+          <p>"El soporte responde rápido y de verdad resuelve. Se siente que conocen nuestro negocio, no solo el código."</p>
           <div class="ts-who">
             <span class="ts-avatar">AP</span>
-            <div><strong>Ana P.</strong><span>coordinadora · servicios</span></div>
+            <div><strong>Ana P.</strong><span>Coordinadora · Servicios</span></div>
           </div>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <h3 class="faq-title">Preguntas frecuentes</h3>
+        <div class="faq">
+          <details open>
+            <summary>¿Cómo cotizan un proyecto?</summary>
+            <p>Primero escuchamos: una sesión sin costo para entender qué necesitas. Con eso te entregamos una propuesta con alcance, tiempos y precio cerrados — sin sorpresas a mitad de camino.</p>
+          </details>
+          <details>
+            <summary>¿Pueden encargarse de un sistema que ya existe?</summary>
+            <p>Sí. Hacemos un diagnóstico del código y la infraestructura actual, te decimos en qué estado está y lo tomamos bajo soporte o lo evolucionamos según convenga.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa después de la entrega?</summary>
+            <p>Todo proyecto incluye garantía post-entrega. Y si quieres continuidad, la modalidad Partner tecnológico te da horas mensuales, soporte prioritario 24/7 y hoja de ruta trimestral.</p>
+          </details>
+          <details>
+            <summary>¿Trabajan con empresas fuera de Colombia?</summary>
+            <p>Sí, trabajamos de forma remota con clientes en toda Latinoamérica. La comunicación es directa y las entregas son semanales, estés donde estés.</p>
+          </details>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 07 · Stack -->
-  <section id="stack" class="alt">
+  <!-- Stack -->
+  <section id="stack">
     <div class="container">
-      <span class="sec-label">07 · stack</span>
+      <span class="eyebrow">Stack</span>
       <h2 class="sec-title">Tecnologías que dominamos</h2>
       <p class="sec-desc">Elegimos la herramienta según el problema — no al revés.</p>
       <div class="stack-chips">
@@ -842,10 +943,10 @@
     </div>
   </section>
 
-  <!-- 08 · Planes -->
-  <section id="planes">
+  <!-- Planes -->
+  <section id="planes" style="padding-top:0">
     <div class="container">
-      <span class="sec-label">08 · planes</span>
+      <span class="eyebrow">Planes</span>
       <h2 class="sec-title">Formas de trabajar juntos</h2>
       <p class="sec-desc">Tres modalidades según lo que tu empresa necesite hoy.</p>
       <div class="plan-grid">
@@ -858,7 +959,7 @@
             <li>Entregas por hitos</li>
             <li>Garantía post-entrega</li>
           </ul>
-          <a href="#contacto" class="btn btn-outline">Cotizar proyecto</a>
+          <a href="#contacto" class="pill pill-dark">Cotizar proyecto</a>
         </div>
         <div class="plan featured">
           <span class="plan-flag">más elegido</span>
@@ -871,7 +972,7 @@
             <li>Roadmap tecnológico trimestral</li>
             <li>Negociación con proveedores</li>
           </ul>
-          <a href="#contacto" class="btn btn-primary">Ser partner</a>
+          <a href="#contacto" class="pill pill-primary">Ser partner</a>
         </div>
         <div class="plan">
           <span class="kind">modalidad_03</span>
@@ -882,38 +983,66 @@
             <li>Comparativa de alternativas</li>
             <li>Plan priorizado por impacto</li>
           </ul>
-          <a href="#contacto" class="btn btn-outline">Agendar sesión</a>
+          <a href="#contacto" class="pill pill-dark">Agendar sesión</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Contacto -->
-  <section id="contacto" class="contact alt">
+  <section id="contacto" class="contact">
     <div class="container">
-      <span class="sec-label">contacto</span>
+      <span class="eyebrow">Contacto</span>
       <h2>¿Hablamos de tu proyecto?</h2>
       <p>Cuéntanos qué necesitas y te respondemos con una propuesta clara, sin compromiso.</p>
-      <a href="mailto:bryandavidortiz51@gmail.com" class="btn btn-primary">Escribir a XATECH</a>
+      <a href="mailto:bryandavidortiz51@gmail.com" class="pill pill-primary">Escribir a XATECH</a>
       <span class="contact-mail">$ mail <a href="mailto:bryandavidortiz51@gmail.com">bryandavidortiz51@gmail.com</a></span>
     </div>
   </section>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="brand" style="font-size:0.95rem">
-        <svg width="22" height="22" viewBox="0 0 64 64"><use href="#xa-logo"/></svg>
-        XA<em>TECH</em>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <svg width="26" height="26" viewBox="0 0 64 64"><use href="#xa-logo"/></svg>
+            XA<em>TECH</em>
+          </a>
+          <p>Desarrollo de software, intermediación tecnológica y consultoría TI para empresas que crecen.</p>
+        </div>
+        <div class="f-col">
+          <h5>Servicios</h5>
+          <ul>
+            <li><a href="#servicios">Desarrollo a la medida</a></li>
+            <li><a href="#servicios">Consultoría TI</a></li>
+            <li><a href="#servicios">Intermediación</a></li>
+            <li><a href="#servicios">Soporte 24/7</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h5>Empresa</h5>
+          <ul>
+            <li><a href="#portafolio">Portafolio</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#planes">Planes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h5>Plataforma</h5>
+          <ul>
+            <li><a href="/plataforma/">Iniciar sesión</a></li>
+            <li><a href="#industrias">Industrias</a></li>
+            <li><a href="#clientes">Clientes</a></li>
+          </ul>
+        </div>
       </div>
-      <ul class="footer-links">
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#portafolio">Portafolio</a></li>
-        <li><a href="#planes">Planes</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-        <li><a href="/plataforma/">Plataforma</a></li>
-      </ul>
-      <span class="mono">© <span id="year"></span> xatech.services</span>
+      <div class="footer-meta">
+        <span class="status-pill"><span class="dot"></span>Disponibles para nuevos proyectos</span>
+        <span class="mono">© <span id="year"></span> xatech.services</span>
+      </div>
     </div>
+    <div class="globe" aria-hidden="true"></div>
   </footer>
 
   <script>
@@ -925,44 +1054,6 @@
     nav.querySelectorAll('a').forEach(a =>
       a.addEventListener('click', () => nav.classList.remove('open'))
     );
-
-    // Terminal animada: escribe línea por línea con cursor parpadeante
-    const LINES = [
-      { html: '<span class="p">$</span> <span class="c">xatech init --proyecto</span>', delay: 350 },
-      { html: '<span class="k">➜</span> Analizando requerimientos...', delay: 550 },
-      { html: '<span class="k">➜</span> Definiendo arquitectura y plan...', delay: 550 },
-      { html: '<span class="k">➜</span> Desarrollando con entregas semanales...', delay: 600 },
-      { html: '<span class="p">✔</span> Proyecto entregado. Soporte activo <span class="c">24/7</span>.', delay: 500 },
-      { html: '', delay: 250 },
-      { html: '<span class="p">$</span> <span class="c">xatech partner --activar</span>', delay: 400 },
-      { html: '<span class="p">✔</span> Bienvenido a bordo.', delay: 0 },
-    ];
-
-    const term = document.getElementById('termBody');
-    let li = 0;
-
-    function typeLine() {
-      // Quitar cursor anterior
-      const old = term.querySelector('.cursor');
-      if (old) old.remove();
-
-      if (li >= LINES.length) {
-        // Dejar cursor final parpadeando
-        const end = document.createElement('span');
-        end.className = 'line';
-        end.innerHTML = '<span class="p">$</span> <span class="cursor"></span>';
-        term.appendChild(end);
-        return;
-      }
-
-      const line = document.createElement('span');
-      line.className = 'line';
-      line.innerHTML = LINES[li].html + ' <span class="cursor"></span>';
-      term.appendChild(line);
-      setTimeout(typeLine, LINES[li].delay + 250);
-      li++;
-    }
-    typeLine();
   </script>
 </body>
 </html>
